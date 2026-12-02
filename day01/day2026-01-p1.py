@@ -2,13 +2,16 @@ import sys
 import os
 import argparse
 
-sys.path.append( os.path.dirname(__file__) + "\\..\\common")
+#sys.path.append( os.path.dirname(__file__) + "\\..\\common")
+sys.path.append( os.path.dirname(__file__) + "/../common")
+
 from readfile import SantasListReader
 from debugprint import DebugPrinter
 
 class CabPartOdometer :
 
   DEFAULT_FILE =  os.path.dirname(__file__) + "\\input1.txt"
+  DEFAULT_FILE =  os.path.dirname(__file__) + "/input1.txt"
 
   def processArguments( self ) :
     # parse the input, if any
@@ -39,12 +42,19 @@ class CabPartOdometer :
     most = sorted( self.counter, key = self.counter.get, reverse = True)
     return most[0] * most[1] * most[2]
 
+  # yes I could just redo the above and reduce code but this is a 2 liner
+  def find_least_parts( self ) :
+    most = sorted( self.counter, key = self.counter.get, reverse = False)
+    return most[0] * most[1] * most[2]
+
+
 ###############
   def main(self) :
     self.processArguments()
     self.count_parts()
     print( self.find_most_parts() )
-
+    print ( "most ^^ least vv")
+    print( self.find_least_parts() )
 
 
 #######
