@@ -42,13 +42,32 @@ class CabRainbowConnection :
           m = re.search( self.prev + '.*?' + x, self.RAINBOW ).group()
           self.distance += len(m) - 1
           self.prev = x
+      #The answer is self.distance
 
+  def change_directions( self ) :
+    wobniar = 'oygbvr'[::-1]
+    stripes = {'r':0, 'o':0, 'y':0, 'g':0, 'b':0, 'v':0}
+    for x in self.steps:
+        stripes[x] += 1
+    
+    # shortcut the math
+    next = 0
+    distance = 0
+    for y in wobniar :
+        if stripes[y] > 0 :
+            distance += ( ( stripes[y] * len(wobniar) ) - next )
+            next = 1
+        else: 
+            next += 1
+    print( "Changed directions - " + str(distance) )
 
+    
   ###############
   def main(self) :
       self.processArguments()
       self.follow_directions()
       print( "Traveled " + str( self.distance ) )
+      self.change_directions()
 
 #######
 if __name__ == "__main__":
