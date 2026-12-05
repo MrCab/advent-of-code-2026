@@ -27,7 +27,8 @@ class CabFancyKetchup :
 #  DEFAULT_FILE =   os.path.dirname(__file__) + "\\sample%s-1.txt"  % ( ELF_DAY )
 #  DEFAULT_FILE =   os.path.dirname(__file__) + "/sample%S-2.txt"  % ( ELF_DAY )
 
-  MAX_BUTTONS = 3
+  MAX_BUTTONS = 0
+  MAX_DAMAGE = 9999
 
   def processArguments( self ) :
     # parse the input, if any
@@ -46,7 +47,7 @@ class CabFancyKetchup :
 
 
   def buttonPushMemeGuy( self, node ) :
-    if node.layer < self.MAX_BUTTONS :
+    if CabFancyKetchup.MAX_BUTTONS == 0 or node.layer < CabFancyKetchup.MAX_BUTTONS :
 
       for op in self.buttons :
         value = node.value
@@ -74,10 +75,16 @@ class CabFancyKetchup :
         else :
           value = str( int( value + op ) )
 
-        # call operations on children
-        oak = CabTree( value, node.layer + 1 )
-        oak = self.buttonPushMemeGuy( oak )
-        node.operations[ op ] = oak
+        if int( value ) > CabFancyKetchup.MAX_DAMAGE :
+          value = node.value
+        elif value in self.allNumbers :
+          pass
+        else :
+          self.allNumbers.add( value )
+          # call operations on children
+          oak = CabTree( value, node.layer + 1 )
+          oak = self.buttonPushMemeGuy( oak )
+          node.operations[ op ] = oak
       # done for each button
     # if node depth > 3
 
@@ -107,7 +114,9 @@ class CabFancyKetchup :
   ###############
   def main(self) :
     self.processArguments()
+    sys.setrecursionlimit( 20000 )
     oak = CabTree( "0", 0 )
+    self.allNumbers = set( { '0' } )
     oak = self.buttonPushMemeGuy( oak )
     print( self.sumOfAllPossibilities( oak ) )
 
